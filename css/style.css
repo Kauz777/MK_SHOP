@@ -1,0 +1,508 @@
+
+/* ================= RESET ================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#111;
+    color:white;
+    overflow-x:hidden;
+    scroll-behavior:smooth;
+}
+
+/* ================= MENU PREMIUM ================= */
+.menu{
+    position:fixed;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+
+    width:90%;
+    max-width:1200px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:15px 30px;
+
+    background:rgba(20,20,20,0.35);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:18px;
+
+    backdrop-filter:blur(10px);
+
+    transition:0.3s ease;
+
+    z-index:1000;
+}
+
+/* efeito ao scroll */
+.menu.shrink{
+    padding:10px 25px;
+    background:rgba(10,10,10,0.6);
+    backdrop-filter:blur(15px);
+    box-shadow:0 8px 25px rgba(0,0,0,0.4);
+}
+
+/* logo */
+.logo-menu{
+    color:silver;
+    font-size:20px;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+/* links */
+.menu ul{
+    display:flex;
+    gap:25px;
+    list-style:none;
+}
+
+.menu a{
+    position:relative;
+    color:white;
+    text-decoration:none;
+    font-size:15px;
+    transition:0.3s;
+}
+
+.menu a:hover{
+    color:silver;
+}
+
+/* underline animado */
+.menu a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-6px;
+    width:0%;
+    height:2px;
+    background:silver;
+    transition:0.3s;
+}
+
+.menu a:hover::after{
+    width:100%;
+}
+
+.menu a.active{
+    color:silver;
+}
+
+.menu a.active::after{
+    width:100%;
+}
+
+/* ================= FULLSCREEN ================= */
+section{
+    width:100%;
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+
+    padding-top:140px;
+}
+
+/* ================= HOME ================= */
+.home{
+    position:relative;
+    overflow:hidden;
+}
+
+.bg{
+    position:absolute;
+    width:100%;
+    height:110%;
+    object-fit:cover;
+    filter:blur(2px);
+    transform:scale(1.1);
+    z-index:-2;
+
+    animation:bgMove 20s ease-in-out infinite alternate;
+}
+
+.home::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.4);
+    z-index:-1;
+}
+
+@keyframes bgMove{
+    0%{transform:scale(1.05) translateY(0);}
+    100%{transform:scale(1.1) translateY(-15px);}
+}
+
+.content{
+    text-align:center;
+}
+
+.logo{
+    width:180px;
+    margin-bottom:20px;
+}
+
+h1{
+    font-size:60px;
+    color:silver;
+}
+
+/* ================= BOTÃO HOME ================= */
+.btn-home{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 25px;
+
+    background:silver;
+    color:black;
+
+    text-decoration:none;
+    border-radius:10px;
+
+    transition:0.3s;
+}
+
+.btn-home:hover{
+    background:white;
+    transform:scale(1.05);
+}
+
+/* ================= CATÁLOGO (HOME OU INDEX) ================= */
+.catalogo{
+    background:#101010;
+}
+
+.produtos{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.produto{
+    width:250px;
+    background:#222;
+    border-radius:15px;
+    text-align:center;
+    overflow:hidden;
+}
+
+/* ================= CATÁLOGO PAGE ================= */
+.catalogo-page{
+    width:100%;
+    min-height:100vh;
+
+    padding:140px 50px;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    text-align:center;
+}
+
+.catalogo-page h1{
+    font-size:50px;
+    color:silver;
+    margin-bottom:10px;
+}
+
+.catalogo-page p{
+    margin-bottom:40px;
+    color:#aaa;
+}
+
+.catalogo-page .produtos{
+    display:flex;
+    gap:25px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.catalogo-page .produto{
+    width:260px;
+    background:#1c1c1c;
+    border-radius:15px;
+    overflow:hidden;
+    text-align:center;
+    transition:0.3s;
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+.catalogo-page .produto:hover{
+    transform:translateY(-8px);
+}
+
+.catalogo-page .produto img{
+    width:100%;
+    height:280px;
+    object-fit:cover;
+}
+
+.catalogo-page .produto h3{
+    margin:10px 0;
+    color:silver;
+}
+
+.catalogo-page .produto p{
+    margin-bottom:10px;
+}
+
+.catalogo-page .produto button{
+    margin-bottom:15px;
+    padding:10px 15px;
+
+    border:none;
+    border-radius:8px;
+
+    background:silver;
+    color:black;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.catalogo-page .produto button:hover{
+    background:white;
+}
+
+/* ================= LOGIN ================= */
+.login-page{
+    width:100%;
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    position:relative;
+    overflow:hidden;
+}
+
+.box{
+    width:350px;
+    padding:30px;
+
+    background:rgba(20,20,20,0.6);
+    backdrop-filter:blur(15px);
+
+    border-radius:20px;
+    text-align:center;
+}
+
+.tabs{
+    display:flex;
+}
+
+.tabs button{
+    flex:1;
+    background:transparent;
+    border:none;
+    color:white;
+    padding:10px;
+    cursor:pointer;
+}
+
+.tabs button.active{
+    border-bottom:2px solid silver;
+    color:silver;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+
+    background:#111;
+    border:none;
+    color:white;
+}
+
+.btn{
+    width:100%;
+    padding:10px;
+
+    background:silver;
+    border:none;
+    font-weight:bold;
+}
+
+.google{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+
+    background:transparent;
+    border:1px solid white;
+    color:white;
+
+    cursor:pointer;
+}
+
+.hidden{
+    display:none;
+}
+
+.back{
+    display:block;
+    margin-top:10px;
+    color:silver;
+    text-decoration:none;
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:768px){
+
+    .menu{
+        flex-direction:column;
+        gap:10px;
+        padding:12px;
+    }
+
+    .menu ul{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:15px;
+    }
+
+    h1{
+        font-size:40px;
+    }
+
+    .catalogo-page .produtos,
+    .produtos{
+        flex-direction:column;
+        align-items:center;
+    }
+}
+/* ================= CARRINHO ================= */
+
+.cart-page{
+    width:100%;
+    min-height:100vh;
+
+    padding:140px 50px;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    text-align:center;
+}
+
+.cart-item{
+    display:flex;
+    align-items:center;
+    gap:20px;
+
+    background:#1c1c1c;
+    padding:15px;
+    border-radius:12px;
+
+    margin:10px 0;
+    width:100%;
+    max-width:500px;
+}
+
+.cart-item img{
+    width:80px;
+    height:80px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.cart-item button{
+    margin-top:10px;
+    padding:8px 12px;
+
+    background:red;
+    color:white;
+    border:none;
+    border-radius:8px;
+
+    cursor:pointer;
+}
+
+#total{
+    margin-top:20px;
+    color:silver;
+}
+
+.btn-home{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 25px;
+
+    background:#25D366;
+    color:white;
+
+    text-decoration:none;
+    border-radius:10px;
+
+    transition:0.3s;
+
+    font-weight:bold;
+}
+
+.btn-home:hover{
+    background:#1ebe5d;
+    transform:scale(1.05);
+}
+
+/* PEDIDOS */
+.orders-page{
+    padding:140px 50px;
+    text-align:center;
+}
+
+.order-card{
+    background:#1c1c1c;
+    padding:20px;
+    margin:15px auto;
+    max-width:500px;
+    border-radius:12px;
+}
+
+.order-card button{
+    margin-top:10px;
+    padding:10px;
+    background:silver;
+    border:none;
+    cursor:pointer;
+}
+.cart-item button{
+    background:red;
+    color:white;
+    border:none;
+    padding:8px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.order-card{
+    background:#1c1c1c;
+    padding:20px;
+    margin:15px auto;
+    max-width:500px;
+    border-radius:12px;
+}
+
+.order-card button{
+    margin-top:10px;
+    padding:10px;
+    background:silver;
+    border:none;
+    cursor:pointer;
+}

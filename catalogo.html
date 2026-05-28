@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Catálogo</title>
+
+<link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+<nav class="menu">
+    <div class="logo-menu">MK PRATA</div>
+
+    <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="carrinho.html">Carrinho</a></li>
+        <li><a href="pedidos.html">Pedidos</a></li>
+    </ul>
+</nav>
+
+<section class="catalogo-page">
+
+    <h1>Catálogo</h1>
+
+    <div class="produtos">
+
+        <div class="produto">
+            <img src="./image/catalogo/1.webp">
+            <h3>Anel Prata</h3>
+            <p>R$ 89,90</p>
+            <button onclick="addToCart('Anel Prata', 89.90, './image/catalogo/1.webp')">
+                Adicionar
+            </button>
+        </div>
+
+        <div class="produto">
+            <img src="./image/catalogo/2.webp">
+            <h3>Corrente Prata</h3>
+            <p>R$ 149,90</p>
+            <button onclick="addToCart('Corrente Prata', 149.90, './image/catalogo/2.webp')">
+                Adicionar
+            </button>
+        </div>
+
+        <div class="produto">
+            <img src="./image/catalogo/3.webp">
+            <h3>Pulseira Prata</h3>
+            <p>R$ 119,90</p>
+            <button onclick="addToCart('Pulseira Prata', 119.90, './image/catalogo/3.webp')">
+                Adicionar
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+<script src="./javascript/script.js"></script>
+</body>
+</html>
